@@ -148,6 +148,7 @@ export function ShopClient({ initialCategory }: ShopClientProps) {
           <button
             type="button"
             onClick={() => { setActiveSubcategory(""); setPage(1); }}
+            aria-pressed={!activeSubcategory}
             className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-all ${
               !activeSubcategory
                 ? "border-accent/40 bg-accent/10 text-accent-light shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]"
@@ -168,6 +169,7 @@ export function ShopClient({ initialCategory }: ShopClientProps) {
                 key={sub.id}
                 type="button"
                 onClick={() => { setActiveSubcategory(sub.id); setPage(1); }}
+                aria-pressed={activeSubcategory === sub.id}
                 className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition-all ${
                   activeSubcategory === sub.id
                     ? "border-accent/40 bg-accent/10 text-accent-light shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]"
@@ -192,13 +194,14 @@ export function ShopClient({ initialCategory }: ShopClientProps) {
             <button
               type="button"
               onClick={() => setActiveSubcategory("")}
+              aria-label="Clear subcategory filter"
               className="flex items-center gap-1.5 text-xs text-obsidian-500 transition-colors hover:text-white"
             >
               <X className="h-3 w-3" />
               Clear
             </button>
           )}
-          <p className="text-xs tabular-nums text-obsidian-500">
+          <p role="status" aria-live="polite" className="text-xs tabular-nums text-obsidian-500">
             {sorted.length} product{sorted.length !== 1 ? "s" : ""}
           </p>
         </div>
@@ -208,6 +211,7 @@ export function ShopClient({ initialCategory }: ShopClientProps) {
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value as SortOption)}
+              aria-label="Sort products"
               className="appearance-none rounded-full border border-white/10 bg-white/5 py-2 pl-10 pr-8 text-sm text-obsidian-300 transition-colors focus:border-accent/50 focus:outline-none focus:ring-1 focus:ring-accent/30"
             >
               <option value="default" className="bg-obsidian-900">Default</option>
@@ -228,6 +232,7 @@ export function ShopClient({ initialCategory }: ShopClientProps) {
                 view === "grid" ? "bg-accent text-white" : "text-obsidian-400 hover:text-white"
               }`}
               aria-label="Grid view"
+              aria-pressed={view === "grid"}
             >
               <Grid3X3 className="h-4 w-4" />
             </button>
@@ -238,6 +243,7 @@ export function ShopClient({ initialCategory }: ShopClientProps) {
                 view === "list" ? "bg-accent text-white" : "text-obsidian-400 hover:text-white"
               }`}
               aria-label="List view"
+              aria-pressed={view === "list"}
             >
               <List className="h-4 w-4" />
             </button>
@@ -271,6 +277,7 @@ export function ShopClient({ initialCategory }: ShopClientProps) {
                 type="button"
                 onClick={() => goToPage(safePage - 1)}
                 disabled={safePage <= 1}
+                aria-label="Previous page"
                 className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-obsidian-400 transition-colors hover:border-accent/30 hover:text-white disabled:pointer-events-none disabled:opacity-30"
               >
                 <ChevronLeft className="h-4 w-4" />
@@ -292,6 +299,8 @@ export function ShopClient({ initialCategory }: ShopClientProps) {
                     key={pageNum}
                     type="button"
                     onClick={() => goToPage(pageNum)}
+                    aria-label={`Page ${pageNum}`}
+                    aria-current={safePage === pageNum ? "page" : undefined}
                     className={`flex h-9 w-9 items-center justify-center rounded-lg text-xs font-medium transition-colors ${
                       safePage === pageNum
                         ? "bg-accent text-white"
@@ -307,6 +316,7 @@ export function ShopClient({ initialCategory }: ShopClientProps) {
                 type="button"
                 onClick={() => goToPage(safePage + 1)}
                 disabled={safePage >= totalPages}
+                aria-label="Next page"
                 className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-obsidian-400 transition-colors hover:border-accent/30 hover:text-white disabled:pointer-events-none disabled:opacity-30"
               >
                 <ChevronRight className="h-4 w-4" />
