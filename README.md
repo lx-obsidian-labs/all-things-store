@@ -16,6 +16,7 @@ npm run dev
 ```
 
 The manifest declares `npm run build`. It also declares `npm run lint` using `next lint`; verify that this command is supported by the installed Next.js version before treating lint as a passing check.
+The manifest does not define a test script.
 
 ## Integration operations
 
