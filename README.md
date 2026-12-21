@@ -8,6 +8,15 @@
 
 A Next.js storefront project with application code in `src/`, assets in `public/`, and operational scripts in `scripts/`. The repository includes CJ-related synchronization, product-variant resolution and webhook-registration commands. Their presence does **not** mean the associated third-party services are currently connected or working.
 
+## Documentation
+
+- [Documentation index](docs/DOCS_INDEX.md)
+- [Product specification](docs/PRODUCT_SPEC.md)
+- [Architecture and integrations](docs/ARCHITECTURE.md)
+- [Implementation status](docs/IMPLEMENTATION_STATUS.md)
+- [Security and privacy](docs/SECURITY_AND_PRIVACY.md)
+- [Testing and operations](docs/TESTING_AND_OPERATIONS.md)
+
 ## Development
 
 ```bash
